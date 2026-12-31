@@ -1,0 +1,66 @@
+---
+title: Sonder
+description: Atomic shop and economy for Roblox.
+template: splash
+hero:
+  title: Atomic transactions, minus the spaghetti.
+  tagline: ProfileStore shop layer for Roblox. Passes, soft currency, offers, and a client mirror. Dot API. Integer wallets.
+  actions:
+    - text: Quick start
+      link: /guides/quick-start/
+      variant: primary
+    - text: Modules
+      link: /modules/overview/
+      variant: secondary
+    - text: Source
+      link: https://github.com
+      variant: minimal
+      icon: external
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+```luau
+local Sonder = require(path.to.Sonder)
+
+local Shop = Sonder({
+	Currencies = {
+		Coins = { Default = 100, Max = 1_000_000 },
+	},
+	Products = {
+		VIP = Sonder.Pass(111111, { Name = "VIP" }),
+		Coins500 = Sonder.Consumable(222222, {
+			Rewards = { Sonder.Currency("Coins", 500) },
+		}),
+	},
+	Offers = {
+		Starter = {
+			Price = { Coins = 50 },
+			Rewards = { Sonder.Currency("Coins", 100) },
+		},
+	},
+})
+
+Shop.Ready:Connect(function(player)
+	Shop.Economy.Add(player.UserId, "Coins", 50)
+end)
+
+Shop.Start({ Mock = true })
+```
+
+## Surfaces
+
+<CardGrid>
+  <Card title="Journal" icon="document">
+    Draft to journal to settle. Use RecordId as the idempotency key on Deliver handlers.
+  </Card>
+  <Card title="Ids" icon="puzzle">
+    PassId and ProductId are separate compile-time unions. OwnsPass does not accept a coin pack.
+  </Card>
+  <Card title="Seals" icon="seti:lock">
+    BufferCodec checksums wallet and ownership on save. Mismatch reseals from live data.
+  </Card>
+  <Card title="API shape" icon="rocket">
+    Shop.Economy.Buy with dots. No colon methods on the public surface.
+  </Card>
+</CardGrid>

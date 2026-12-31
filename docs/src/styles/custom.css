@@ -1,0 +1,221 @@
+/* Sonder docs — violet system, motion, denser chrome */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+	--sl-color-accent-low: #71320e;
+	--sl-color-accent: #f07818;
+	--sl-color-accent-high: #ffd166;
+
+	--sl-color-white: #fffaf2;
+	--sl-color-gray-1: #fff1d6;
+	--sl-color-gray-2: #fed7aa;
+	--sl-color-gray-3: #fb923c;
+	--sl-color-gray-4: #78716c;
+	--sl-color-gray-5: #382719;
+	--sl-color-gray-6: #1c140e;
+
+	--sl-color-black: #100b08;
+	--sl-color-bg-nav: rgba(16, 11, 8, 0.84);
+	--sl-color-bg-sidebar: #100b08;
+	--sl-color-hairline: #382719;
+
+	--sl-font: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+	--sl-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+	--sonder-glow: 0 0 10px rgba(240, 120, 24, 0.16);
+	--sonder-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Backdrop: soft gold vignette instead of flat navy */
+html:not([data-theme="light"]) body {
+	background:
+		radial-gradient(
+			1200px 600px at 10% -10%,
+			rgba(234, 88, 12, 0.13),
+			transparent 55%
+		),
+		radial-gradient(
+			900px 500px at 100% 0%,
+			rgba(245, 158, 11, 0.09),
+			transparent 50%
+		),
+		var(--sl-color-black);
+}
+
+/* Sticky nav glass */
+header.header {
+	backdrop-filter: blur(14px) saturate(1.2);
+	border-bottom: 1px solid color-mix(in srgb, var(--sl-color-hairline) 80%, transparent);
+}
+
+/* Sidebar: tighter + accent rail on current page */
+.sidebar-content a[aria-current="page"] {
+	color: var(--sl-color-accent-high);
+	background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
+	box-shadow: inset 2px 0 0 var(--sl-color-accent);
+}
+
+.sidebar-content a {
+	transition: background 0.2s var(--sonder-ease), color 0.2s var(--sonder-ease), box-shadow 0.2s var(--sonder-ease);
+}
+
+/* Hero: stacked, left-heavy, no dual-column marketing feel */
+.hero {
+	padding-block: 3.5rem 2rem;
+}
+
+.hero > .hero-html {
+	animation: sonder-rise 0.7s var(--sonder-ease) both;
+}
+
+.hero h1 {
+	font-weight: 700;
+	letter-spacing: -0.04em;
+	line-height: 1.02;
+	max-width: 14ch;
+	background: linear-gradient(180deg, #ea580c, #ffeedf);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.hero .tagline {
+	color: var(--sl-color-gray-2);
+	max-width: 32rem;
+	font-size: 1.1rem;
+	line-height: 1.55;
+	animation: sonder-rise 0.7s var(--sonder-ease) 0.08s both;
+}
+
+.hero .actions {
+	animation: sonder-rise 0.7s var(--sonder-ease) 0.14s both;
+	gap: 0.75rem;
+}
+
+.hero .sl-link-button.primary {
+	background: linear-gradient(180deg, #ea580c, #ffc89b);
+	border: none;
+	box-shadow: var(--sonder-glow);
+	transition: transform 0.25s var(--sonder-ease), box-shadow 0.25s var(--sonder-ease);
+}
+
+.hero .sl-link-button.primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 0 48px rgba(245, 164, 42, 0.35);
+}
+
+/* Code blocks */
+.expressive-code {
+	border-radius: 14px;
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, #f6ae5c 28%, var(--sl-color-hairline));
+	box-shadow: var(--sonder-glow);
+	animation: sonder-rise 0.7s var(--sonder-ease) 0.12s both;
+}
+
+.expressive-code pre {
+	font-size: 0.9rem;
+}
+
+/* Module cards: staggered lift */
+.module-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 1rem;
+	margin-top: 1.5rem;
+}
+
+.module-card {
+	display: block;
+	padding: 1.15rem 1.2rem;
+	border-radius: 14px;
+	border: 1px solid var(--sl-color-hairline);
+	background: linear-gradient(
+		160deg,
+		color-mix(in srgb, #f6ae5c 8%, var(--sl-color-gray-6)) 0%,
+		var(--sl-color-gray-6) 100%
+	);
+	text-decoration: none;
+	color: inherit;
+	transition:
+		transform 0.3s var(--sonder-ease),
+		border-color 0.3s var(--sonder-ease),
+		box-shadow 0.3s var(--sonder-ease);
+	animation: sonder-rise 0.55s var(--sonder-ease) both;
+}
+
+.module-card:nth-child(1) { animation-delay: 0.02s; }
+.module-card:nth-child(2) { animation-delay: 0.05s; }
+.module-card:nth-child(3) { animation-delay: 0.08s; }
+.module-card:nth-child(4) { animation-delay: 0.11s; }
+.module-card:nth-child(5) { animation-delay: 0.14s; }
+.module-card:nth-child(6) { animation-delay: 0.17s; }
+.module-card:nth-child(7) { animation-delay: 0.2s; }
+.module-card:nth-child(8) { animation-delay: 0.23s; }
+.module-card:nth-child(n + 9) { animation-delay: 0.26s; }
+
+.module-card:hover {
+	transform: translateY(-4px);
+	border-color: color-mix(in srgb, #f6ae5c 55%, var(--sl-color-hairline));
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), var(--sonder-glow);
+}
+
+.module-card strong {
+	display: block;
+	color: var(--sl-color-white);
+	margin-bottom: 0.35rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.module-card span {
+	font-size: 0.875rem;
+	color: var(--sl-color-gray-3);
+	line-height: 1.4;
+}
+
+/* Starlight cards on splash */
+.card-grid > .card {
+	border-radius: 14px;
+	border-color: var(--sl-color-hairline);
+	background: var(--sl-color-gray-6);
+	transition: transform 0.3s var(--sonder-ease), border-color 0.3s var(--sonder-ease), box-shadow 0.3s var(--sonder-ease);
+}
+
+.card-grid > .card:hover {
+	transform: translateY(-3px);
+	border-color: color-mix(in srgb, #f6b85c 40%, var(--sl-color-hairline));
+	box-shadow: var(--sonder-glow);
+}
+
+.sl-badge {
+	font-weight: 600;
+	border-radius: 6px;
+}
+
+/* Search dialog accent */
+dialog[aria-label] {
+	border-color: color-mix(in srgb, #f6a15c 30%, transparent);
+}
+
+@keyframes sonder-rise {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
