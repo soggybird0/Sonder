@@ -1,6 +1,6 @@
 # Sonder
 Atomic transactions, minus the spaghetti.
-<img width="1254" height="1254" alt="Sonder_Logo" src="https://github.com/user-attachments/assets/d4ef354b-eea8-4fe3-8436-6421fd673786" />
+<img width="120" height="120" alt="Sonder_Logo" src="https://github.com/user-attachments/assets/d4ef354b-eea8-4fe3-8436-6421fd673786" />
 
 ---
 
