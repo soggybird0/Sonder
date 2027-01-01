@@ -27,7 +27,6 @@ Links
 
 ---
 # **Your shop shouldn't be another game system you have to babysit.**
----
 
 ### What it does
 
