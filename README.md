@@ -95,4 +95,4 @@ Shop.Start({ Mock = true }) -- use real DataStores when published + API Services
 
 Full installation guide: https://sonder.soggybird0.workers.dev/guides/installation/
 
-Feedback and issues welcome on GitHub or this post.
+Feedback and issues welcome on this post or the devforum.
