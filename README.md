@@ -1,7 +1,8 @@
 # Sonder
-<img width="120" height="120" alt="Sonder_Logo" src="https://github.com/user-attachments/assets/d4ef354b-eea8-4fe3-8436-6421fd673786" />     
-Atomic transactions, minus the spaghetti.
+<img width="120" height="120" alt="Sonder_Logo" src="https://github.com/user-attachments/assets/d4ef354b-eea8-4fe3-8436-6421fd673786" />
 ---
+
+Atomic transactions, minus the spaghetti.
 
 > Sonder is a shop layer for Roblox: soft currency, game passes, developer products, offers, and a typed client mirror — built on ProfileStore with atomic grants.
 
